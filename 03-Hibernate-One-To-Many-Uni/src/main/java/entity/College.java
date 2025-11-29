@@ -1,0 +1,56 @@
+package entity;
+
+import java.util.List;
+
+import javax.persistence.CascadeType;
+import javax.persistence.Entity;
+import javax.persistence.FetchType;
+import javax.persistence.Id;
+import javax.persistence.OneToMany;
+
+@Entity
+public class College {
+	
+	@Id
+	private int cid;
+	private String name;
+	private String address;
+	
+	@OneToMany(fetch = FetchType.EAGER , cascade = CascadeType.PERSIST)
+	private List<Students> student;
+
+	public int getCid() {
+		return cid;
+	}
+
+	public void setCid(int cid) {
+		this.cid = cid;
+	}
+
+	public String getName() {
+		return name;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public String getAddress() {
+		return address;
+	}
+
+	public void setAddress(String address) {
+		this.address = address;
+	}
+
+	public List<Students> getStudent() {
+		return student;
+	}
+
+	public void setStudent(List<Students> student) {
+		this.student = student;
+	}
+
+	
+	
+}
